@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 12 – Class-Based Views (CBVs)</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f3f4f6;
+        color: #111827;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1e40af;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      ul,
+      ol {
+        margin-left: 20px;
+      }
+      pre,
+      code {
+        background: #e5e7eb;
+        padding: 10px;
+        border-radius: 6px;
+        display: block;
+        margin-top: 8px;
+        overflow-x: auto;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #6366f1;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 12: Class-Based Views (CBVs)</h1>
+    <p>
+      This lesson explains how to use Class-Based Views to write cleaner and
+      scalable Django code.
+    </p>
+
+    <div class="section">
+      <h2>1. Function-Based Views vs Class-Based Views</h2>
+      <table>
+        <tr>
+          <th>FBV</th>
+          <th>CBV</th>
+        </tr>
+        <tr>
+          <td>Simple</td>
+          <td>Structured</td>
+        </tr>
+        <tr>
+          <td>More repetitive</td>
+          <td>Reusable</td>
+        </tr>
+        <tr>
+          <td>Hard to scale</td>
+          <td>Easy to extend</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>2. Basic CBV Example</h2>
+      <pre>
+from django.views import View
+from django.http import HttpResponse
+
+class HomeView(View):
+    def get(self, request):
+        return HttpResponse("Hello from CBV")
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>3. Using CBV in URLs</h2>
+      <pre>
+from .views import HomeView
+
+urlpatterns = [
+    path('', HomeView.as_view(), name='home'),
+]
+    </pre
+      >
+
+      <div class="highlight">Always use <code>as_view()</code>.</div>
+    </div>
+
+    <div class="section">
+      <h2>4. TemplateView</h2>
+      <pre>
+from django.views.generic import TemplateView
+
+class AboutView(TemplateView):
+    template_name = "about.html"
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>5. ListView</h2>
+      <pre>
+from django.views.generic import ListView
+from .models import Student
+
+class StudentListView(ListView):
+    model = Student
+    template_name = "students.html"
+    context_object_name = "students"
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>6. DetailView</h2>
+      <pre>
+from django.views.generic import DetailView
+
+class StudentDetailView(DetailView):
+    model = Student
+    template_name = "student_detail.html"
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>7. CreateView</h2>
+      <pre>
+from django.views.generic import CreateView
+from .models import Student
+
+class StudentCreateView(CreateView):
+    model = Student
+    fields = ['name', 'age', 'email']
+    success_url = "/students/"
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>8. UpdateView</h2>
+      <pre>
+class StudentUpdateView(UpdateView):
+    model = Student
+    fields = ['name', 'age']
+    success_url = "/students/"
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>9. DeleteView</h2>
+      <pre>
+class StudentDeleteView(DeleteView):
+    model = Student
+    success_url = "/students/"
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>10. LoginRequiredMixin</h2>
+      <pre>
+from django.contrib.auth.mixins import LoginRequiredMixin
+
+class DashboardView(LoginRequiredMixin, TemplateView):
+    template_name = "dashboard.html"
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>11. Advantages of CBVs</h2>
+      <ul>
+        <li>Less code</li>
+        <li>Reusable</li>
+        <li>Easy to extend</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>12. Common Mistakes</h2>
+      <ul>
+        <li>Forgetting as_view()</li>
+        <li>Mixing FBV & CBV incorrectly</li>
+        <li>Overcomplicating simple views</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>13. What You Learned</h2>
+      <ul>
+        <li>CBV basics</li>
+        <li>Generic views</li>
+        <li>CRUD using CBVs</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>14. What Comes Next</h2>
+      <div class="highlight">Lesson 13: Django REST Framework (APIs)</div>
+      <p>Build APIs for frontend & mobile apps.</p>
+    </div>
+  </body>
+</html>

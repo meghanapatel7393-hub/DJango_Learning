@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 9 – Django Admin Panel</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f3f4f6;
+        color: #111827;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1e40af;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      ul,
+      ol {
+        margin-left: 20px;
+      }
+      pre,
+      code {
+        background: #e5e7eb;
+        padding: 10px;
+        border-radius: 6px;
+        display: block;
+        margin-top: 8px;
+        overflow-x: auto;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #6366f1;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 9: Django Admin Panel</h1>
+    <p>
+      This lesson explains how to use Django’s built-in Admin Panel to manage
+      data.
+    </p>
+
+    <div class="section">
+      <h2>1. What is Django Admin?</h2>
+      <p>
+        Django Admin is an <strong>auto-generated backend dashboard</strong>.
+      </p>
+      <ul>
+        <li>Manage database records</li>
+        <li>Create, update, delete data</li>
+        <li>No frontend code required</li>
+      </ul>
+
+      <div class="highlight">
+        Django Admin is one of Django’s biggest strengths.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>2. Enable Admin Panel</h2>
+      <p>Admin is enabled by default in new projects.</p>
+
+      <p>Run migrations:</p>
+      <pre>
+python manage.py migrate
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>3. Create Superuser</h2>
+      <pre>
+python manage.py createsuperuser
+    </pre
+      >
+
+      <ul>
+        <li>Username</li>
+        <li>Email</li>
+        <li>Password</li>
+      </ul>
+
+      <div class="success">Use this account to log into admin.</div>
+    </div>
+
+    <div class="section">
+      <h2>4. Access Admin Panel</h2>
+      <pre>
+http://127.0.0.1:8000/admin/
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>5. Register Models in Admin</h2>
+      <p>Inside <code>admin.py</code>:</p>
+
+      <pre>
+from django.contrib import admin
+from .models import Student
+
+admin.site.register(Student)
+    </pre
+      >
+
+      <div class="warning">Unregistered models won’t appear in admin.</div>
+    </div>
+
+    <div class="section">
+      <h2>6. Customize Admin Display</h2>
+      <pre>
+class StudentAdmin(admin.ModelAdmin):
+    list_display = ('id', 'name', 'age', 'email')
+    search_fields = ('name', 'email')
+    list_filter = ('age',)
+
+admin.site.register(Student, StudentAdmin)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>7. Inline Models</h2>
+      <p>Used for related data editing.</p>
+
+      <pre>
+class BookInline(admin.TabularInline):
+    model = Book
+
+class AuthorAdmin(admin.ModelAdmin):
+    inlines = [BookInline]
+    </pre
+      >
+
+      <div class="highlight">Edit child records inside parent record.</div>
+    </div>
+
+    <div class="section">
+      <h2>8. Admin Permissions</h2>
+      <ul>
+        <li>Add</li>
+        <li>Change</li>
+        <li>Delete</li>
+        <li>View</li>
+      </ul>
+
+      <div class="success">Control who can do what.</div>
+    </div>
+
+    <div class="section">
+      <h2>9. Admin Site Customization</h2>
+      <pre>
+admin.site.site_header = "My Project Admin"
+admin.site.site_title = "Admin Portal"
+admin.site.index_title = "Welcome Admin"
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>10. Why Admin is Used in Real Projects</h2>
+      <ul>
+        <li>Manage content easily</li>
+        <li>Internal tools</li>
+        <li>Admin dashboards</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>11. Common Mistakes</h2>
+      <ul>
+        <li>Not creating superuser</li>
+        <li>Forgetting migrations</li>
+        <li>Not registering models</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>12. What You Learned</h2>
+      <ul>
+        <li>Admin panel basics</li>
+        <li>Model registration</li>
+        <li>Customization</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>13. What Comes Next</h2>
+      <div class="highlight">Lesson 10: Authentication & User Management</div>
+      <p>Login, logout, users, permissions.</p>
+    </div>
+  </body>
+</html>

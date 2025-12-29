@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Home</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}" />
+  </head>
+  <body>
+    <div class="card">
+      <h1>Hello {{ name }} 👋</h1>
+      <p>Role: {{ role }}</p>
+      <h3>Skills:</h3>
+      <ul>
+        {% for skill in skills %}
+        <li>{{ skill }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <script src="{% static 'core/js/script.js' %}"></script>
+  </body>
+</html>
+
+<!-- <!DOCTYPE html>
+<html>
+  <head>
+    <title>Home</title>
+  </head>
+  <body>
+    <h1>Hello {{ name }} 👋</h1>
+    <p>Role: {{ role }}</p>
+
+    <h3>Skills:</h3>
+    <ul>
+      {% for skill in skills %}
+      <li>{{ skill }}</li>
+      {% endfor %}
+    </ul>
+  </body>
+</html> -->
+
+<!-- <!DOCTYPE html>
+<html>
+  <head>
+    <title>Home</title>
+  </head>
+  <body>
+    <h1>Welcome to Django 🚀</h1>
+    <p>This is my first Django HTML page</p>
+  </body>
+</html> -->

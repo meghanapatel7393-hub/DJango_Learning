@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Django Project Setup</title>
+  </head>
+  <body>
+    <ul>
+      <li><h1>Install Django (Practical Start)</h1></li>
+      <ul>
+        <li>
+          <pre>
+
+          <h3>Step 1: Check Python</h3>
+          python --version
+          ✔ Python 3.8+ required
+
+          <h3>Step 2: Create Virtual Environment (Best Practice)</h3>
+          python -m venv env
+
+          Activate it:
+          env\Scripts\activate
+
+          You’ll see:
+          (env)
+
+          <h3>Step 3: Install Django</h3>
+          pip install django
+
+          Verify:
+          django-admin --version
+
+          <h3>🔹 Lesson 3: Create First Django Project</h3>
+          django-admin startproject myproject
+          cd myproject
+
+          Run server:
+          python manage.py runserver
+
+          Open browser: http://127.0.0.1:8000/
+          🎉 You’ll see Django welcome page
+
+
+          HOW TO SOLVE THIS WARNING: 
+          Unapplied migrations warning (IMPORTANT)
+          Run: python manage.py migrate
+
+          Restart server
+          python manage.py runserver
+
+          HERE ONE MORE CONFUSION THAT SOLUTION IN NOTES.HTML
+
+          After success you will see:
+          Applying admin.0001_initial... OK
+          Applying auth.0001_initial... OK
+
+          This creates all required database tables.
+
+
+          <h3>🔹 Lesson 4: Project Structure (VERY IMPORTANT)</h3>
+          myproject/
+          │
+          ├── manage.py
+          ├── myproject/
+          │   ├── __init__.py
+          │   ├── settings.py
+          │   ├── urls.py
+          │   ├── asgi.py
+          │   └── wsgi.py
+
+
+          What each file does:
+          | File        | Purpose               |
+          | ----------- | --------------------- |
+          | manage.py   | Command-line tool     |
+          | settings.py | Project configuration |
+          | urls.py     | URL routing           |
+          | wsgi.py     | Deployment            |
+          | asgi.py     | Async support         |
+
+
+          <h3>📌 Remember:</h3>
+          We mostly work with:
+          settings.py
+          urls.py
+          views.py (inside app)
+          templates
+
+          <h3>Step 1: Create App</h3>
+          Inside your project folder (where manage.py is):
+          python manage.py startapp core
+
+          Your structure becomes:
+          myproject/
+          │
+          ├── manage.py
+          ├── myproject/
+          │   ├── __init__.py
+          │   ├── settings.py
+          │   ├── urls.py
+          │   ├── asgi.py
+          │   └── wsgi.py
+          │
+          └── core/
+              ├── admin.py
+              ├── apps.py
+              ├── models.py
+              ├── tests.py
+              ├── views.py
+              └── migrations/
+                  └── __init__.py
+
+         <h3>Step 2: Register App</h3>         
+         In settings.py:
+         INSTALLED_APPS = [
+             'django.contrib.admin',
+             'django.contrib.auth',
+             'django.contrib.contenttypes',
+             'django.contrib.sessions',
+             'django.contrib.messages',
+             'django.contrib.staticfiles',
+             'core',  # our app  add this
+         ]
+
+         ⚠️ If you don’t register app → Django ignores it.
+
+         <h3>🔹 Step 3: Create First View</h3>
+         Open core/views.py
+
+         from django.http import HttpResponse
+
+        def home(request):
+            return HttpResponse("Hello Django! My first page 🚀")
+
+        📌 What is request?
+        It’s an object that contains information about the request.
+        It contains:
+        browser info
+        user data
+        form data
+
+        <h3>Step 4: URL Routing (Very Important)</h3>
+        Project level URL
+        Open myproject/urls.py
+
+        from django.contrib import admin
+        from django.urls import path
+        from core.views import home   # import view
+
+        urlpatterns = [
+            path('admin/', admin.site.urls),
+            path('', home),   # 👈 homepage
+        ]
+
+      <h3>🔹 Step 5: Run Server</h3>
+      python manage.py runserver
+
+      Open browser: http://127.0.0.1:8000/
+      🎉 You’ll see Django welcome page
+
+      🎉 Congrats! You created your first Django page
+
+
+    <h3>🔹 Django Template Language (DTL) Basics</h3>
+            | Syntax  | Meaning          |
+            | ------- | ---------------- |
+            | `{{ }}` | Print variable   |
+            | `{% %}` | Logic (loop, if) |
+            | `{# #}` | Comment          |
+
+
+            Example If Condition
+
+            {% if name %}
+                <p>Name exists</p>
+            {% else %}
+                <p>No name</p>
+            {% endif %}
+
+            <h3>Template Flow (Must Remember)</h3>
+                    View (Python)
+                       ↓
+                    Context Data (dict)
+                       ↓
+                    Template (HTML + DTL)
+                       ↓
+                    Browser
+                              
+        </pre>
+        </li>
+      </ul>
+    </ul>
+  </body>
+</html>

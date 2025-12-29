@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 26 – Signals & Background Tasks</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f9fafb;
+        color: #111827;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1f2937;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      }
+      pre {
+        background: #e5e7eb;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+      code {
+        font-weight: bold;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #6366f1;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 26: Signals & Background Tasks (Celery / Async)</h1>
+    <p>
+      This lesson explains **how to use Django signals** to automate actions and
+      **run background tasks asynchronously** using Celery.
+    </p>
+
+    <div class="section">
+      <h2>1. Django Signals Overview</h2>
+      <ul>
+        <li>
+          Signals allow decoupled applications to get notified when certain
+          events happen.
+        </li>
+        <li>
+          Common signals: <code>post_save</code>, <code>pre_save</code>,
+          <code>post_delete</code>
+        </li>
+        <li>
+          Used for notifications, logging, email sending, cache invalidation,
+          etc.
+        </li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>2. Example: post_save Signal</h2>
+      <pre>
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+from .models import Student
+
+@receiver(post_save, sender=Student)
+def send_welcome_email(sender, instance, created, **kwargs):
+    if created:
+        # Call email function or task
+        print(f"Welcome email sent to {instance.email}")
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>3. Creating Custom Signals</h2>
+      <pre>
+from django.dispatch import Signal
+
+student_registered = Signal(providing_args=["student"])
+
+# send signal
+student_registered.send(sender=None, student=student_instance)
+
+# listen to signal
+@student_registered.connect
+def notify_admin(sender, **kwargs):
+    student = kwargs.get('student')
+    print(f"New student registered: {student.name}")
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>4. Background Tasks – Why?</h2>
+      <ul>
+        <li>
+          Time-consuming tasks (sending emails, video processing, report
+          generation) should not block HTTP requests.
+        </li>
+        <li>Use **Celery** for async background task management.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>5. Celery Setup</h2>
+      <pre>
+pip install celery redis
+
+# project/celery.py
+import os
+from celery import Celery
+
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'myproject.settings')
+app = Celery('myproject')
+app.config_from_object('django.conf:settings', namespace='CELERY')
+app.autodiscover_tasks()
+
+# settings.py
+CELERY_BROKER_URL = 'redis://localhost:6379/0'
+CELERY_RESULT_BACKEND = 'redis://localhost:6379/0'
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>6. Create a Task</h2>
+      <pre>
+# app/tasks.py
+from celery import shared_task
+
+@shared_task
+def send_welcome_email_task(student_id):
+    # fetch student and send email
+    print(f"Sending welcome email to student {student_id}")
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>7. Call Task from Signal</h2>
+      <pre>
+from .tasks import send_welcome_email_task
+
+@receiver(post_save, sender=Student)
+def trigger_welcome_email(sender, instance, created, **kwargs):
+    if created:
+        send_welcome_email_task.delay(instance.id)
+    </pre
+      >
+      <div class="highlight">
+        Using <code>.delay()</code> schedules the task asynchronously without
+        blocking HTTP request.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>8. Best Practices</h2>
+      <ul>
+        <li>Keep tasks idempotent</li>
+        <li>Use retry mechanisms for failed tasks</li>
+        <li>Use separate Redis/Queue for production tasks</li>
+        <li>Keep signals lightweight – delegate heavy work to Celery</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>9. What You Learned</h2>
+      <ul>
+        <li>Django built-in signals</li>
+        <li>Custom signals creation</li>
+        <li>Integrating Celery for async background tasks</li>
+        <li>Triggering Celery tasks from signals</li>
+        <li>Best practices for scalable async processing</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>10. What Comes Next</h2>
+      <div class="success">
+        Lesson 27: Django Testing & Debugging (Unit Test, Pytest, Logging)
+      </div>
+    </div>
+  </body>
+</html>

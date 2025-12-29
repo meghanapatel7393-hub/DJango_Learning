@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 8 – Model Relationships</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f3f4f6;
+        color: #111827;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1e40af;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      ul,
+      ol {
+        margin-left: 20px;
+      }
+      pre,
+      code {
+        background: #e5e7eb;
+        padding: 10px;
+        border-radius: 6px;
+        display: block;
+        margin-top: 8px;
+        overflow-x: auto;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #6366f1;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 8: Model Relationships</h1>
+    <p>This lesson explains how Django connects models using relationships.</p>
+
+    <div class="section">
+      <h2>1. Why Relationships Matter</h2>
+      <p>Real applications always have connected data.</p>
+      <ul>
+        <li>Users → Posts</li>
+        <li>Orders → Products</li>
+        <li>Students → Courses</li>
+      </ul>
+
+      <div class="highlight">
+        Relationships avoid data duplication and keep databases clean.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>2. Types of Relationships in Django</h2>
+      <ul>
+        <li>OneToOneField</li>
+        <li>ForeignKey (One-to-Many)</li>
+        <li>ManyToManyField</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>3. One-to-Many (ForeignKey)</h2>
+      <p>Example: One Author → Many Books</p>
+
+      <pre>
+class Author(models.Model):
+    name = models.CharField(max_length=100)
+
+class Book(models.Model):
+    title = models.CharField(max_length=100)
+    author = models.ForeignKey(
+        Author,
+        on_delete=models.CASCADE
+    )
+    </pre
+      >
+
+      <div class="warning">
+        If author is deleted, all books will be deleted.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>4. One-to-One Relationship</h2>
+      <p>Example: One User → One Profile</p>
+
+      <pre>
+from django.contrib.auth.models import User
+
+class Profile(models.Model):
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE
+    )
+    bio = models.TextField()
+    </pre
+      >
+
+      <div class="success">Used for extending User model.</div>
+    </div>
+
+    <div class="section">
+      <h2>5. Many-to-Many Relationship</h2>
+      <p>Example: Students ↔ Courses</p>
+
+      <pre>
+class Course(models.Model):
+    name = models.CharField(max_length=100)
+
+class Student(models.Model):
+    name = models.CharField(max_length=100)
+    courses = models.ManyToManyField(Course)
+    </pre
+      >
+
+      <div class="highlight">Django automatically creates a join table.</div>
+    </div>
+
+    <div class="section">
+      <h2>6. on_delete Options</h2>
+      <ul>
+        <li>CASCADE</li>
+        <li>SET_NULL</li>
+        <li>PROTECT</li>
+        <li>SET_DEFAULT</li>
+      </ul>
+
+      <pre>
+author = models.ForeignKey(
+    Author,
+    on_delete=models.SET_NULL,
+    null=True
+)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>7. Accessing Related Data</h2>
+
+      <h3>Forward Relation</h3>
+      <pre>
+book.author.name
+    </pre
+      >
+
+      <h3>Reverse Relation</h3>
+      <pre>
+author.book_set.all()
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>8. Related Name</h2>
+      <pre>
+author = models.ForeignKey(
+    Author,
+    on_delete=models.CASCADE,
+    related_name="books"
+)
+    </pre
+      >
+
+      <pre>
+author.books.all()
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>9. Migrations Reminder</h2>
+      <pre>
+python manage.py makemigrations
+python manage.py migrate
+    </pre
+      >
+
+      <div class="warning">Every relationship change needs migration.</div>
+    </div>
+
+    <div class="section">
+      <h2>10. Real-World Examples</h2>
+      <ul>
+        <li>E-commerce: Order → OrderItems → Product</li>
+        <li>Blog: Post → Comments → User</li>
+        <li>School: Student ↔ Subjects</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>11. Common Mistakes</h2>
+      <ul>
+        <li>Wrong relationship choice</li>
+        <li>Missing on_delete</li>
+        <li>Ignoring related_name</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>12. What You Learned</h2>
+      <ul>
+        <li>All relationship types</li>
+        <li>Real modeling patterns</li>
+        <li>Accessing related data</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>13. What Comes Next</h2>
+      <div class="highlight">Lesson 9: Django Admin Panel (Power Tool)</div>
+      <p>You will manage data visually.</p>
+    </div>
+  </body>
+</html>

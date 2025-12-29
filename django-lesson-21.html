@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 21 – Deployment & Environment Setup</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f9fafb;
+        color: #111827;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1f2937;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      }
+      pre {
+        background: #e5e7eb;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+      code {
+        font-weight: bold;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #6366f1;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 21: Deployment & Environment Setup</h1>
+    <p>
+      This lesson explains how to prepare and deploy a **production-ready Django
+      project**.
+    </p>
+
+    <div class="section">
+      <h2>1. Environment Setup</h2>
+      <ul>
+        <li>
+          Use **virtual environments** (<code>venv</code> or
+          <code>virtualenv</code>)
+        </li>
+        <li>Separate development and production environments</li>
+        <li>Use **.env files** to store sensitive information</li>
+        <li>Example: <code>DJANGO_SECRET_KEY, DEBUG, DATABASE_URL</code></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>2. Settings for Production</h2>
+      <pre>
+# settings.py
+import os
+
+DEBUG = False
+ALLOWED_HOSTS = ['yourdomain.com', 'www.yourdomain.com']
+
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
+
+# Static and media files
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+MEDIA_ROOT = BASE_DIR / 'mediafiles'
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>3. Static Files Handling</h2>
+      <ul>
+        <li>
+          Run <code>python manage.py collectstatic</code> to collect all static
+          files
+        </li>
+        <li>Serve static files via **web server (nginx / Apache)**</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>4. Database Setup</h2>
+      <ul>
+        <li>Use **PostgreSQL** or MySQL in production</li>
+        <li>
+          Update <code>DATABASES</code> in settings with production credentials
+        </li>
+        <li>
+          Use <code>django-environ</code> or <code>dj-database-url</code> for
+          environment-based DB configuration
+        </li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>5. WSGI / ASGI Server</h2>
+      <ul>
+        <li>Use **Gunicorn** for WSGI deployment</li>
+        <li>
+          For async apps (channels / WebSockets), use **Daphne / Uvicorn**
+        </li>
+        <li>
+          Example command:
+          <code>gunicorn myproject.wsgi:application --bind 0.0.0.0:8000</code>
+        </li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>6. Reverse Proxy / Web Server</h2>
+      <ul>
+        <li>Use **Nginx** or Apache as reverse proxy</li>
+        <li>Serve static & media files from server directly</li>
+        <li>Forward dynamic requests to Gunicorn / Uvicorn</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>7. Security Best Practices</h2>
+      <ul>
+        <li>Set <code>DEBUG=False</code></li>
+        <li>Use strong <code>SECRET_KEY</code></li>
+        <li>Enable HTTPS with SSL certificate</li>
+        <li>
+          Use <code>SECURE_BROWSER_XSS_FILTER</code>,
+          <code>SECURE_CONTENT_TYPE_NOSNIFF</code>,
+          <code>CSRF_COOKIE_SECURE</code>
+        </li>
+        <li>Keep dependencies up to date</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>8. Environment Variables Example (.env)</h2>
+      <pre>
+DJANGO_SECRET_KEY=your-production-secret-key
+DEBUG=False
+DATABASE_URL=postgres://user:password@localhost:5432/mydb
+ALLOWED_HOSTS=yourdomain.com,www.yourdomain.com
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>9. Deployment Workflow</h2>
+      <ul>
+        <li>Push code to production server (git / CI/CD)</li>
+        <li>Create virtual environment & install requirements</li>
+        <li>Run migrations: <code>python manage.py migrate</code></li>
+        <li>
+          Collect static files: <code>python manage.py collectstatic</code>
+        </li>
+        <li>Start Gunicorn / Uvicorn server</li>
+        <li>Configure Nginx reverse proxy</li>
+        <li>Enable HTTPS / SSL</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>10. What You Learned</h2>
+      <ul>
+        <li>Prepare Django settings for production</li>
+        <li>Environment variables for secrets</li>
+        <li>Static & media file management</li>
+        <li>Gunicorn / Uvicorn servers</li>
+        <li>Nginx reverse proxy setup</li>
+        <li>Security & best practices</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>11. What Comes Next</h2>
+      <div class="success">
+        Lesson 22: Django + React / Vue Integration (Full-stack Development)
+      </div>
+    </div>
+  </body>
+</html>

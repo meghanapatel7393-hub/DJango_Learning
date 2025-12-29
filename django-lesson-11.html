@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 11 – Forms & ModelForms</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f3f4f6;
+        color: #111827;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1e40af;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      ul,
+      ol {
+        margin-left: 20px;
+      }
+      pre,
+      code {
+        background: #e5e7eb;
+        padding: 10px;
+        border-radius: 6px;
+        display: block;
+        margin-top: 8px;
+        overflow-x: auto;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #6366f1;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 11: Forms & ModelForms</h1>
+    <p>
+      This lesson explains how Django handles user input safely using Forms and
+      ModelForms.
+    </p>
+
+    <div class="section">
+      <h2>1. Why Forms are Important</h2>
+      <ul>
+        <li>Validate user input</li>
+        <li>Prevent invalid data</li>
+        <li>Protect against attacks</li>
+      </ul>
+
+      <div class="highlight">Never trust user input directly.</div>
+    </div>
+
+    <div class="section">
+      <h2>2. Django Forms vs HTML Forms</h2>
+      <ul>
+        <li>HTML forms only send data</li>
+        <li>Django forms validate data</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>3. Creating a Django Form</h2>
+      <p>Create <code>forms.py</code>:</p>
+
+      <pre>
+from django import forms
+
+class ContactForm(forms.Form):
+    name = forms.CharField(max_length=100)
+    email = forms.EmailField()
+    message = forms.CharField(widget=forms.Textarea)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>4. Using Form in View</h2>
+      <pre>
+def contact_view(request):
+    form = ContactForm(request.POST or None)
+    if form.is_valid():
+        print(form.cleaned_data)
+    return render(request, 'contact.html', {'form': form})
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>5. Rendering Form in Template</h2>
+      <pre>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit</button>
+</form>
+    </pre>
+
+      <div class="warning">CSRF token is mandatory.</div>
+    </div>
+
+    <div class="section">
+      <h2>6. What is ModelForm?</h2>
+      <p>A ModelForm links directly to a database model.</p>
+
+      <div class="highlight">Less code, more power.</div>
+    </div>
+
+    <div class="section">
+      <h2>7. Creating a ModelForm</h2>
+      <pre>
+from django.forms import ModelForm
+from .models import Student
+
+class StudentForm(ModelForm):
+    class Meta:
+        model = Student
+        fields = ['name', 'age', 'email']
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>8. Saving ModelForm</h2>
+      <pre>
+form = StudentForm(request.POST)
+if form.is_valid():
+    form.save()
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>9. Custom Validation</h2>
+      <pre>
+def clean_age(self):
+    age = self.cleaned_data['age']
+    if age < 18:
+        raise forms.ValidationError("Age must be 18+")
+    return age
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>10. Editing Existing Data</h2>
+      <pre>
+student = Student.objects.get(id=1)
+form = StudentForm(request.POST or None, instance=student)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>11. Form Styling</h2>
+      <ul>
+        <li>Use CSS</li>
+        <li>Use widgets</li>
+      </ul>
+
+      <pre>
+name = forms.CharField(
+    widget=forms.TextInput(attrs={'class': 'form-control'})
+)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>12. Common Mistakes</h2>
+      <ul>
+        <li>Skipping validation</li>
+        <li>Not using CSRF token</li>
+        <li>Saving invalid data</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>13. What You Learned</h2>
+      <ul>
+        <li>Forms</li>
+        <li>ModelForms</li>
+        <li>Validation</li>
+        <li>Secure input handling</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>14. What Comes Next</h2>
+      <div class="highlight">Lesson 12: Class-Based Views (CBVs)</div>
+      <p>Cleaner and scalable views.</p>
+    </div>
+  </body>
+</html>

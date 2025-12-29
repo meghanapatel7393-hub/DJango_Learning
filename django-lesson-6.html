@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 6 – Static Files (CSS, JS, Images)</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f3f4f6;
+        color: #111827;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1d4ed8;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      ul,
+      ol {
+        margin-left: 20px;
+      }
+      pre,
+      code {
+        background: #e5e7eb;
+        padding: 10px;
+        border-radius: 6px;
+        display: block;
+        margin-top: 8px;
+        overflow-x: auto;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #6366f1;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 6: Static Files (CSS, JS, Images)</h1>
+    <p>
+      This lesson explains how Django handles frontend assets like CSS,
+      JavaScript, and images.
+    </p>
+
+    <div class="section">
+      <h2>1. What are Static Files?</h2>
+      <p>Static files are frontend assets that do NOT change dynamically.</p>
+      <ul>
+        <li>CSS files</li>
+        <li>JavaScript files</li>
+        <li>Images</li>
+        <li>Fonts</li>
+      </ul>
+
+      <div class="highlight">
+        Django does NOT automatically serve static files unless configured.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>2. Why Static Files Matter</h2>
+      <ul>
+        <li>Page styling (CSS)</li>
+        <li>User interaction (JS)</li>
+        <li>Branding & UI images</li>
+      </ul>
+
+      <div class="warning">
+        Without static files, Django pages look plain and unprofessional.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>3. Standard Static Folder Structure</h2>
+      <pre>
+app_name/
+ └── static/
+     └── app_name/
+         ├── css/
+         │   └── style.css
+         ├── js/
+         │   └── script.js
+         └── images/
+             └── logo.png
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>4. Configure Static Files (settings.py)</h2>
+      <pre>
+STATIC_URL = '/static/'
+
+STATICFILES_DIRS = [
+    BASE_DIR / "static"
+]
+    </pre
+      >
+
+      <div class="highlight">
+        This tells Django where to find static files during development.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>5. Using Static Files in Templates</h2>
+      <p>Always load static first:</p>
+
+      <pre>
+{% load static %}
+    </pre
+      >
+
+      <p>Include CSS:</p>
+      <pre>
+<link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+    </pre>
+
+      <p>Include JavaScript:</p>
+      <pre>
+<script src="{% static 'core/js/script.js' %}"></script>
+    </pre>
+
+      <p>Include Image:</p>
+      <pre>
+<img src="{% static 'core/images/logo.png' %}" alt="Logo">
+    </pre>
+    </div>
+
+    <div class="section">
+      <h2>6. Example CSS File</h2>
+      <pre>
+/* style.css */
+body {
+    background-color: #f9fafb;
+}
+
+h1 {
+    color: #1e40af;
+}
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>7. Example JavaScript File</h2>
+      <pre>
+// script.js
+console.log("Static JS loaded successfully!");
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>8. Link Static Files with Base Template</h2>
+      <pre>
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+    {% block content %}{% endblock %}
+</body>
+</html>
+    </pre>
+
+      <div class="success">This ensures CSS & JS load on every page.</div>
+    </div>
+
+    <div class="section">
+      <h2>9. Common Mistakes</h2>
+      <ul>
+        <li>Forgetting <code>{% load static %}</code></li>
+        <li>Wrong static file path</li>
+        <li>Missing app name folder</li>
+        <li>Static folder outside app</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>10. Static Files in Production</h2>
+      <ul>
+        <li>Use <code>collectstatic</code></li>
+        <li>Served by Nginx or CDN</li>
+        <li>Django does NOT serve static files in production</li>
+      </ul>
+
+      <pre>
+python manage.py collectstatic
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>11. What You Learned</h2>
+      <ul>
+        <li>What static files are</li>
+        <li>Static folder structure</li>
+        <li>Linking CSS, JS, images</li>
+        <li>Best practices</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>12. What Comes Next</h2>
+      <div class="highlight">Lesson 7: Django Models & Database (ORM)</div>
+      <p>This is the MOST important part of Django.</p>
+    </div>
+  </body>
+</html>

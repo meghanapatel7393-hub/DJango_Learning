@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 18 – File Uploads & Media Handling</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f9fafb;
+        color: #111827;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1f2937;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      }
+      pre {
+        background: #e5e7eb;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+      code {
+        font-weight: bold;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #6366f1;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 18: File Uploads & Media Handling in DRF</h1>
+    <p>
+      This lesson explains how to handle **file uploads and media files** in
+      Django and Django REST Framework.
+    </p>
+
+    <div class="section">
+      <h2>1. Configuring Media in Django</h2>
+      <pre>
+# settings.py
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+# urls.py
+from django.conf import settings
+from django.conf.urls.static import static
+
+urlpatterns = [
+    ... # your urls
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>2. Model with FileField / ImageField</h2>
+      <pre>
+from django.db import models
+
+class Document(models.Model):
+    title = models.CharField(max_length=100)
+    file = models.FileField(upload_to='documents/')  # saves in media/documents/
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>3. Serializer for File Upload</h2>
+      <pre>
+from rest_framework import serializers
+from .models import Document
+
+class DocumentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Document
+        fields = ['id', 'title', 'file', 'uploaded_at']
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>4. DRF ViewSet / APIView</h2>
+      <pre>
+from rest_framework.viewsets import ModelViewSet
+from .models import Document
+from .serializers import DocumentSerializer
+
+class DocumentViewSet(ModelViewSet):
+    queryset = Document.objects.all()
+    serializer_class = DocumentSerializer
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>5. Sending Files via API</h2>
+      <ul>
+        <li>Use <code>multipart/form-data</code> in POST requests</li>
+        <li>In DRF Browsable API, file input works automatically</li>
+        <li>For frontend apps, use FormData object</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>6. Admin Panel Integration</h2>
+      <pre>
+from django.contrib import admin
+from .models import Document
+
+@admin.register(Document)
+class DocumentAdmin(admin.ModelAdmin):
+    list_display = ['id', 'title', 'file', 'uploaded_at']
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>7. Best Practices</h2>
+      <ul>
+        <li>Validate file types & sizes in serializer</li>
+        <li>Store files in cloud (S3, GCS) for production</li>
+        <li>Use separate MEDIA folder per app if needed</li>
+        <li>Set proper permissions to prevent unauthorized access</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>8. Example of File Validation</h2>
+      <pre>
+from rest_framework import serializers
+
+class DocumentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Document
+        fields = ['id', 'title', 'file']
+
+    def validate_file(self, value):
+        if value.size > 2*1024*1024:  # 2MB limit
+            raise serializers.ValidationError("File too large")
+        if not value.name.endswith(('.pdf', '.docx', '.txt')):
+            raise serializers.ValidationError("Unsupported file type")
+        return value
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>9. What You Learned</h2>
+      <ul>
+        <li>Configure MEDIA_URL and MEDIA_ROOT</li>
+        <li>Create models with FileField/ImageField</li>
+        <li>Write DRF serializers for files</li>
+        <li>Handle file uploads via API</li>
+        <li>Admin panel integration</li>
+        <li>File validation best practices</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>10. What Comes Next</h2>
+      <div class="success">
+        Lesson 19: Signals, Hooks & Logging in Django (Advanced Features)
+      </div>
+    </div>
+  </body>
+</html>

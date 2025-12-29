@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 5 – Template Inheritance & Layouts</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f4f6f8;
+        color: #1f2937;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1e40af;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      ul,
+      ol {
+        margin-left: 20px;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #4f46e5;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      code,
+      pre {
+        background: #e5e7eb;
+        padding: 10px;
+        border-radius: 6px;
+        display: block;
+        margin-top: 8px;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 5: Template Inheritance & Layouts</h1>
+    <p>
+      This lesson teaches how to create reusable layouts using Django template
+      inheritance.
+    </p>
+
+    <div class="section">
+      <h2>1. Problem Without Template Inheritance</h2>
+      <ul>
+        <li>Repeated HTML code in every page</li>
+        <li>Hard to maintain header/footer</li>
+        <li>Changes require editing many files</li>
+      </ul>
+
+      <div class="warning">This is NOT how professional projects work.</div>
+    </div>
+
+    <div class="section">
+      <h2>2. What is Template Inheritance?</h2>
+      <p>Template inheritance allows:</p>
+      <ul>
+        <li>One base template</li>
+        <li>Multiple child templates</li>
+        <li>Shared layout across pages</li>
+      </ul>
+
+      <div class="highlight">Base template = skeleton of website</div>
+    </div>
+
+    <div class="section">
+      <h2>3. Create Base Template</h2>
+      <p>Create <code>core/templates/core/base.html</code></p>
+
+      <pre>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}My Website{% endblock %}</title>
+</head>
+<body>
+
+<header>
+    <h1>My Django Site</h1>
+    <hr>
+</header>
+
+{% block content %}
+{% endblock %}
+
+<footer>
+    <hr>
+    <p>© 2025 My Site</p>
+</footer>
+
+</body>
+</html>
+    </pre>
+    </div>
+
+    <div class="section">
+      <h2>4. Create Child Template</h2>
+      <p>Edit <code>home.html</code></p>
+
+      <pre>
+{% extends 'core/base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h2>Welcome to Home Page</h2>
+<p>This page uses base template.</p>
+{% endblock %}
+    </pre>
+    </div>
+
+    <div class="section">
+      <h2>5. How It Works Internally</h2>
+      <pre>
+base.html → defines structure
+home.html → fills blocks
+final HTML → sent to browser
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>6. Multiple Blocks Example</h2>
+      <p>Base template:</p>
+
+      <pre>
+{% block sidebar %}{% endblock %}
+{% block content %}{% endblock %}
+    </pre
+      >
+
+      <p>Child template:</p>
+
+      <pre>
+{% block sidebar %}
+<p>Sidebar content</p>
+{% endblock %}
+    </pre>
+    </div>
+
+    <div class="section">
+      <h2>7. Best Practices</h2>
+      <ul>
+        <li>Always use base template</li>
+        <li>Keep base.html minimal</li>
+        <li>One layout, many pages</li>
+      </ul>
+
+      <div class="highlight">
+        This approach is used in real Django projects.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>8. Common Mistakes</h2>
+      <ul>
+        <li>Forgetting <code>{% extends %}</code></li>
+        <li>Wrong template path</li>
+        <li>Duplicate block names</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>9. What You Learned</h2>
+      <ul>
+        <li>Template inheritance concept</li>
+        <li><code>{% extends %}</code></li>
+        <li><code>{% block %}</code></li>
+        <li>Reusable layouts</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>10. What Comes Next</h2>
+      <ul>
+        <li>Static files (CSS, JS, images)</li>
+        <li>Serving static assets in Django</li>
+      </ul>
+
+      <div class="highlight">Lesson 6 = Static Files (CSS & JS)</div>
+    </div>
+  </body>
+</html>

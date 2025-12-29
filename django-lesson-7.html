@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 7 – Models & Database (ORM)</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f3f4f6;
+        color: #111827;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1e40af;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      ul,
+      ol {
+        margin-left: 20px;
+      }
+      pre,
+      code {
+        background: #e5e7eb;
+        padding: 10px;
+        border-radius: 6px;
+        display: block;
+        margin-top: 8px;
+        overflow-x: auto;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #6366f1;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 7: Models & Database (ORM)</h1>
+    <p>
+      This lesson explains how Django works with databases using Models and ORM.
+    </p>
+
+    <div class="section">
+      <h2>1. What is a Model?</h2>
+      <p>A Django <strong>Model</strong> represents a database table.</p>
+      <ul>
+        <li>One model = one table</li>
+        <li>Each field = one column</li>
+        <li>Each object = one row</li>
+      </ul>
+
+      <div class="highlight">
+        You write Python → Django creates SQL automatically.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>2. What is ORM?</h2>
+      <p>ORM = <strong>Object Relational Mapping</strong></p>
+      <ul>
+        <li>No raw SQL needed</li>
+        <li>Database independent</li>
+        <li>Safer and cleaner code</li>
+      </ul>
+
+      <pre>
+User.objects.all()
+User.objects.filter(age__gte=18)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>3. Database Used by Django</h2>
+      <ul>
+        <li>Default: SQLite</li>
+        <li>Production: PostgreSQL / MySQL</li>
+      </ul>
+
+      <pre>
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>4. Creating Your First Model</h2>
+      <p>Inside <code>models.py</code>:</p>
+
+      <pre>
+from django.db import models
+
+class Student(models.Model):
+    name = models.CharField(max_length=100)
+    age = models.IntegerField()
+    email = models.EmailField(unique=True)
+
+    def __str__(self):
+        return self.name
+    </pre
+      >
+
+      <div class="success">Django automatically creates an ID field.</div>
+    </div>
+
+    <div class="section">
+      <h2>5. Common Field Types</h2>
+      <ul>
+        <li>CharField</li>
+        <li>TextField</li>
+        <li>IntegerField</li>
+        <li>EmailField</li>
+        <li>BooleanField</li>
+        <li>DateField / DateTimeField</li>
+        <li>ForeignKey</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>6. Migrations (VERY IMPORTANT)</h2>
+      <p>Migrations convert models into database tables.</p>
+
+      <ol>
+        <li>Create migration file</li>
+        <li>Apply migration to DB</li>
+      </ol>
+
+      <pre>
+python manage.py makemigrations
+python manage.py migrate
+    </pre
+      >
+
+      <div class="warning">Forgetting migrate = table not created.</div>
+    </div>
+
+    <div class="section">
+      <h2>7. Checking Database</h2>
+      <ul>
+        <li>db.sqlite3 file created</li>
+        <li>Tables auto-generated</li>
+        <li>Use Django Admin or ORM</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>8. CRUD Operations Using ORM</h2>
+
+      <h3>Create</h3>
+      <pre>
+Student.objects.create(
+    name="Rahul",
+    age=21,
+    email="rahul@gmail.com"
+)
+    </pre
+      >
+
+      <h3>Read</h3>
+      <pre>
+Student.objects.all()
+Student.objects.get(id=1)
+    </pre
+      >
+
+      <h3>Update</h3>
+      <pre>
+student = Student.objects.get(id=1)
+student.age = 22
+student.save()
+    </pre
+      >
+
+      <h3>Delete</h3>
+      <pre>
+student.delete()
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>9. Django Shell</h2>
+      <p>Test ORM without writing views:</p>
+
+      <pre>
+python manage.py shell
+    </pre
+      >
+
+      <pre>
+from core.models import Student
+Student.objects.all()
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>10. Why Models Are Powerful</h2>
+      <ul>
+        <li>No SQL knowledge needed</li>
+        <li>Secure from SQL injection</li>
+        <li>Automatic validations</li>
+        <li>Works with admin panel</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>11. Common Beginner Mistakes</h2>
+      <ul>
+        <li>Forgetting migrations</li>
+        <li>Editing database manually</li>
+        <li>Wrong field types</li>
+        <li>Not registering app</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>12. What You Learned</h2>
+      <ul>
+        <li>What models are</li>
+        <li>ORM fundamentals</li>
+        <li>CRUD operations</li>
+        <li>Migrations</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>13. What Comes Next</h2>
+      <div class="highlight">
+        Lesson 8: Relationships (ForeignKey, OneToOne, ManyToMany)
+      </div>
+      <p>This is crucial for real-world applications.</p>
+    </div>
+  </body>
+</html>

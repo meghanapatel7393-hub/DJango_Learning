@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Learning Blueprint</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f4f6f8;
+        color: #1f2937;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1e40af;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      ul {
+        margin-left: 20px;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #4f46e5;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      code {
+        background: #e5e7eb;
+        padding: 2px 6px;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Learning Blueprint (Before Coding)</h1>
+    <p>
+      This document explains what Django is, how to learn it correctly, and the
+      complete roadmap before starting coding.
+    </p>
+
+    <div class="section">
+      <h2>1. What is Django?</h2>
+      <p>Django is a <strong>full-stack Python web framework</strong>.</p>
+      <ul>
+        <li>Backend logic</li>
+        <li>Database handling (ORM)</li>
+        <li>Authentication & authorization</li>
+        <li>Admin panel (auto-generated)</li>
+        <li>Web pages + APIs</li>
+        <li>Security (CSRF, SQL injection protection)</li>
+      </ul>
+      <div class="highlight">
+        Django is not just an API framework like FastAPI and not minimal like
+        Flask. It is a complete web system.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>2. Django Architecture (MVT)</h2>
+      <p>Django follows the <strong>MVT pattern</strong>:</p>
+      <ul>
+        <li><strong>Model</strong> → Database tables</li>
+        <li><strong>View</strong> → Business logic (Python code)</li>
+        <li><strong>Template</strong> → HTML shown to user</li>
+      </ul>
+      <div class="warning">
+        Django Views are NOT frontend views. They are Python logic.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>3. Correct Learning Flow</h2>
+      <p>You must learn Django step by step, like building a house:</p>
+      <pre>
+Foundation → Core → Web → Database → Auth → APIs → Advanced
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>4. Complete Django Learning Blueprint</h2>
+
+      <h3>Phase 1: Foundation</h3>
+      <ul>
+        <li>Web server basics</li>
+        <li>Request → Response cycle</li>
+        <li>Project vs App</li>
+        <li>settings.py, urls.py, views.py</li>
+      </ul>
+
+      <h3>Phase 2: Core Web Concepts</h3>
+      <ul>
+        <li>Creating projects & apps</li>
+        <li>URL routing</li>
+        <li>Function-based views</li>
+        <li>Templates & static files</li>
+      </ul>
+
+      <h3>Phase 3: Models & ORM (Most Important)</h3>
+      <ul>
+        <li>ORM fundamentals</li>
+        <li>Models & fields</li>
+        <li>Relationships</li>
+        <li>Migrations</li>
+        <li>CRUD using ORM</li>
+      </ul>
+
+      <h3>Phase 4: Admin Panel</h3>
+      <ul>
+        <li>Admin interface</li>
+        <li>Model registration</li>
+        <li>Customization</li>
+      </ul>
+
+      <h3>Phase 5: Authentication & Authorization</h3>
+      <ul>
+        <li>User model</li>
+        <li>Login / Logout</li>
+        <li>Sessions & cookies</li>
+        <li>Permissions</li>
+      </ul>
+
+      <h3>Phase 6: Django REST Framework</h3>
+      <ul>
+        <li>Serializers</li>
+        <li>API views & viewsets</li>
+        <li>Routers</li>
+        <li>JWT authentication</li>
+      </ul>
+
+      <h3>Phase 7: Advanced Django</h3>
+      <ul>
+        <li>Middleware</li>
+        <li>Signals</li>
+        <li>Caching</li>
+        <li>Performance & security</li>
+      </ul>
+
+      <h3>Phase 8: Real Projects</h3>
+      <ul>
+        <li>Blog system</li>
+        <li>User management</li>
+        <li>E-commerce backend</li>
+        <li>Admin + API project</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>5. Django in Industry</h2>
+      <ul>
+        <li>Enterprise dashboards</li>
+        <li>ERP / CRM systems</li>
+        <li>Admin-heavy applications</li>
+        <li>Backend for React / Angular apps</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>6. Django vs FastAPI</h2>
+      <ul>
+        <li>Django → Full-stack, admin, ORM</li>
+        <li>FastAPI → High-performance async APIs</li>
+      </ul>
+      <div class="highlight">
+        Best career combination: <strong>Django + FastAPI</strong>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>7. Are You Ready?</h2>
+      <div class="success">
+        You have completed Python basics and backend fundamentals. You are ready
+        to start Django.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>8. What Comes Next</h2>
+      <p>When you are ready, start with:</p>
+      <code>Lesson 1: Django Basics & Project Structure</code>
+    </div>
+  </body>
+</html>

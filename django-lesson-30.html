@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 30 – Security Best Practices</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f9fafb;
+        color: #111827;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1f2937;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      }
+      pre {
+        background: #e5e7eb;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+      code {
+        font-weight: bold;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #6366f1;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 30: Security Best Practices</h1>
+    <p>
+      This lesson explains **how to secure Django applications** against common
+      web attacks and vulnerabilities.
+    </p>
+
+    <div class="section">
+      <h2>1. CSRF Protection</h2>
+      <ul>
+        <li>
+          Cross-Site Request Forgery is prevented by Django by default using
+          <code>csrf_token</code>
+        </li>
+        <li>Add in template forms:</li>
+      </ul>
+      <pre>
+&lt;form method="post"&gt;
+    {% csrf_token %}
+    ...
+&lt;/form&gt;
+    </pre
+      >
+      <div class="highlight">Never disable CSRF in production.</div>
+    </div>
+
+    <div class="section">
+      <h2>2. XSS Protection</h2>
+      <ul>
+        <li>Django auto-escapes output in templates</li>
+        <li>
+          Use <code>{{ variable }}</code> instead of <code>|safe</code> unless
+          necessary
+        </li>
+        <li>Validate user input</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>3. SQL Injection Protection</h2>
+      <ul>
+        <li>Always use Django ORM for queries</li>
+        <li>Do not use raw SQL unless parameterized safely</li>
+      </ul>
+      <pre>
+# Safe
+Student.objects.filter(name='John')
+
+# Unsafe
+Student.objects.raw("SELECT * FROM student WHERE name = '%s'" % name)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>4. Authentication & Permissions</h2>
+      <ul>
+        <li>
+          Use Django's built-in <code>User</code> model or custom user model
+        </li>
+        <li>Use <code>login_required</code> decorator for views</li>
+        <li>Use Django REST Framework permissions for APIs</li>
+        <li>Never store passwords in plain text – Django hashes passwords</li>
+      </ul>
+      <pre>
+from django.contrib.auth.decorators import login_required
+
+@login_required
+def dashboard(request):
+    ...
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>5. HTTPS / SSL</h2>
+      <ul>
+        <li>Always use HTTPS in production</li>
+        <li>Set <code>SECURE_SSL_REDIRECT = True</code></li>
+        <li>Use HSTS: <code>SECURE_HSTS_SECONDS</code></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>6. Secure Headers & Settings</h2>
+      <ul>
+        <li>Set <code>SECURE_BROWSER_XSS_FILTER = True</code></li>
+        <li>Set <code>SECURE_CONTENT_TYPE_NOSNIFF = True</code></li>
+        <li>
+          Set <code>X_FRAME_OPTIONS = 'DENY'</code> to prevent clickjacking
+        </li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>7. Password & Account Security</h2>
+      <ul>
+        <li>Use strong passwords and validators</li>
+        <li>Enable password reset email flow securely</li>
+        <li>
+          Use Django Allauth or similar for social login with proper validation
+        </li>
+        <li>Limit login attempts / use 2FA for extra security</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>8. Best Practices</h2>
+      <ul>
+        <li>Never expose SECRET_KEY</li>
+        <li>Keep DEBUG = False in production</li>
+        <li>Keep dependencies updated</li>
+        <li>Use secure database connections</li>
+        <li>Monitor logs for suspicious activity</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>9. What You Learned</h2>
+      <ul>
+        <li>CSRF, XSS, SQL Injection protections</li>
+        <li>Authentication & permissions best practices</li>
+        <li>HTTPS, secure headers, and account security</li>
+        <li>General security best practices in Django</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>10. What Comes Next</h2>
+      <div class="success">
+        Lesson 31: Django Real-Time Features (WebSockets, Django Channels)
+      </div>
+    </div>
+  </body>
+</html>

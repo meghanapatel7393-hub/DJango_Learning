@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 28 – Deployment & Hosting</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f9fafb;
+        color: #111827;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1f2937;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      }
+      pre {
+        background: #e5e7eb;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+      code {
+        font-weight: bold;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #6366f1;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 28: Deployment & Hosting – Heroku / AWS / Docker</h1>
+    <p>
+      This lesson explains **how to deploy Django applications** and host them
+      on popular platforms like Heroku, AWS, and using Docker.
+    </p>
+
+    <div class="section">
+      <h2>1. Prepare Django for Production</h2>
+      <ul>
+        <li>Set <code>DEBUG = False</code> in <code>settings.py</code></li>
+        <li>Configure <code>ALLOWED_HOSTS</code></li>
+        <li>Use <code>WhiteNoise</code> or cloud storage for static files</li>
+        <li>Secure secret key using environment variables</li>
+        <li>Configure database for production (PostgreSQL recommended)</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>2. Deploy on Heroku</h2>
+      <pre>
+# Install Heroku CLI
+pip install gunicorn psycopg2-binary dj-database-url whitenoise
+
+# Procfile
+web: gunicorn myproject.wsgi
+
+# Runtime.txt
+python-3.11.5
+
+# Push to Heroku
+git push heroku main
+
+# Set environment variables
+heroku config:set SECRET_KEY='your_secret_key'
+heroku config:set DEBUG=False
+    </pre
+      >
+      <div class="highlight">
+        Heroku automatically manages servers, database, and deployment for you.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>3. Deploy on AWS EC2</h2>
+      <ul>
+        <li>Launch EC2 instance</li>
+        <li>Install Python, pip, virtualenv, Nginx, Gunicorn</li>
+        <li>Upload Django project and create virtualenv</li>
+        <li>Configure Gunicorn to serve Django</li>
+        <li>Configure Nginx as reverse proxy</li>
+        <li>Setup PostgreSQL / RDS for production database</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>4. Docker Deployment</h2>
+      <pre>
+# Dockerfile
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+CMD ["gunicorn", "myproject.wsgi:application", "--bind", "0.0.0.0:8000"]
+
+# docker-compose.yml
+version: '3'
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      - db
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: mydb
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    </pre
+      >
+      <div class="highlight">
+        Docker ensures consistent environments and easy deployment across
+        servers.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>5. Best Practices</h2>
+      <ul>
+        <li>Use environment variables for secrets</li>
+        <li>Use HTTPS (Let’s Encrypt or cloud SSL)</li>
+        <li>Monitor logs and performance</li>
+        <li>Use Celery or background tasks for heavy processing</li>
+        <li>Automate deployment with CI/CD pipelines</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>6. What You Learned</h2>
+      <ul>
+        <li>Prepare Django project for production</li>
+        <li>Deploy on Heroku with Gunicorn</li>
+        <li>Deploy on AWS EC2 with Nginx & Gunicorn</li>
+        <li>Containerize using Docker & Docker Compose</li>
+        <li>Best practices for production deployment</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>7. What Comes Next</h2>
+      <div class="success">
+        Lesson 29: Django Caching & Performance Optimization (Redis / Memcached
+        / Query Optimization)
+      </div>
+    </div>
+  </body>
+</html>

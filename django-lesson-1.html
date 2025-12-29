@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 1 – Introduction & Web Basics</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f4f6f8;
+        color: #1f2937;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1e40af;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      ul {
+        margin-left: 20px;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #4f46e5;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      code {
+        background: #e5e7eb;
+        padding: 2px 6px;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 1: Introduction & Web Fundamentals</h1>
+    <p>
+      This lesson builds the foundation required to understand Django before
+      writing any code.
+    </p>
+
+    <div class="section">
+      <h2>1. What is a Web Application?</h2>
+      <p>A web application is a program that:</p>
+      <ul>
+        <li>Runs on a server</li>
+        <li>Receives requests from a browser</li>
+        <li>Processes logic</li>
+        <li>Sends responses back to the browser</li>
+      </ul>
+
+      <div class="highlight">
+        Examples: Gmail, Facebook, Amazon, Admin Dashboards
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>2. Client–Server Concept</h2>
+      <ul>
+        <li><strong>Client</strong> → Browser (Chrome, Firefox)</li>
+        <li><strong>Server</strong> → Computer running backend code</li>
+      </ul>
+
+      <p>Flow:</p>
+      <pre>
+Browser → Request → Server → Process → Response → Browser
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>3. What Happens When You Open a URL?</h2>
+      <ol>
+        <li>You enter a URL in browser</li>
+        <li>Browser sends HTTP request</li>
+        <li>Server receives request</li>
+        <li>Backend logic runs</li>
+        <li>Response (HTML/JSON) is sent back</li>
+      </ol>
+
+      <div class="warning">
+        Django lives on the server side, not in the browser.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>4. What is Backend?</h2>
+      <p>Backend handles:</p>
+      <ul>
+        <li>Business logic</li>
+        <li>Database operations</li>
+        <li>User authentication</li>
+        <li>Security</li>
+      </ul>
+
+      <p>Django is a <strong>backend framework</strong>.</p>
+    </div>
+
+    <div class="section">
+      <h2>5. Why Django?</h2>
+      <ul>
+        <li>Everything included (batteries included)</li>
+        <li>Fast development</li>
+        <li>Secure by default</li>
+        <li>Built-in admin panel</li>
+        <li>Used by big companies</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>6. Django vs Normal Python Script</h2>
+      <ul>
+        <li>Normal Python → runs once, exits</li>
+        <li>Django app → runs continuously as a server</li>
+        <li>Django waits for requests</li>
+      </ul>
+
+      <div class="highlight">Django is event-driven (request based).</div>
+    </div>
+
+    <div class="section">
+      <h2>7. Django Project vs Django App</h2>
+      <ul>
+        <li><strong>Project</strong> → Entire website</li>
+        <li><strong>App</strong> → A feature/module inside project</li>
+      </ul>
+
+      <p>Example:</p>
+      <ul>
+        <li>Project: ecommerce_site</li>
+        <li>Apps: users, products, orders, payments</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>8. What You Will Do in Next Lesson</h2>
+      <ul>
+        <li>Install Django</li>
+        <li>Create first Django project</li>
+        <li>Understand project folder structure</li>
+        <li>Run Django development server</li>
+      </ul>
+
+      <div class="highlight">Lesson 2 = First real Django setup</div>
+    </div>
+  </body>
+</html>

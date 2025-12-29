@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 10 – Authentication & User Management</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f3f4f6;
+        color: #111827;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1e40af;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      ul,
+      ol {
+        margin-left: 20px;
+      }
+      pre,
+      code {
+        background: #e5e7eb;
+        padding: 10px;
+        border-radius: 6px;
+        display: block;
+        margin-top: 8px;
+        overflow-x: auto;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #6366f1;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 10: Authentication & User Management</h1>
+    <p>
+      This lesson explains how Django handles users, login, logout, permissions,
+      and sessions.
+    </p>
+
+    <div class="section">
+      <h2>1. What is Authentication?</h2>
+      <p>Authentication = verifying <strong>who the user is</strong>.</p>
+      <ul>
+        <li>Login</li>
+        <li>Logout</li>
+        <li>Password handling</li>
+      </ul>
+
+      <div class="highlight">
+        Django provides authentication out-of-the-box.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>2. Django User Model</h2>
+      <p>Django includes a built-in User model.</p>
+
+      <ul>
+        <li>Username</li>
+        <li>Email</li>
+        <li>Password (hashed)</li>
+        <li>is_staff</li>
+        <li>is_superuser</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>3. Authentication Apps</h2>
+      <pre>
+INSTALLED_APPS = [
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+]
+    </pre
+      >
+
+      <div class="success">These are enabled by default.</div>
+    </div>
+
+    <div class="section">
+      <h2>4. Login Required Decorator</h2>
+      <pre>
+from django.contrib.auth.decorators import login_required
+
+@login_required
+def dashboard(request):
+    return render(request, 'dashboard.html')
+    </pre
+      >
+
+      <div class="warning">
+        Unauthenticated users are redirected to login page.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>5. Login View</h2>
+      <pre>
+from django.contrib.auth import authenticate, login
+
+def user_login(request):
+    if request.method == "POST":
+        user = authenticate(
+            username=request.POST['username'],
+            password=request.POST['password']
+        )
+        if user:
+            login(request, user)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>6. Logout View</h2>
+      <pre>
+from django.contrib.auth import logout
+
+def user_logout(request):
+    logout(request)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>7. Creating Users</h2>
+      <pre>
+from django.contrib.auth.models import User
+
+User.objects.create_user(
+    username="bhavesh",
+    password="secure123"
+)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>8. Permissions & Groups</h2>
+      <ul>
+        <li>Permissions control access</li>
+        <li>Groups manage permissions</li>
+      </ul>
+
+      <pre>
+user.has_perm('app.add_model')
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>9. Sessions</h2>
+      <p>Django uses sessions to remember users.</p>
+
+      <ul>
+        <li>Stored in database</li>
+        <li>Session ID in cookie</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>10. Extending User Model</h2>
+      <p>Use OneToOne relationship.</p>
+
+      <pre>
+class Profile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    bio = models.TextField()
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>11. Security Features</h2>
+      <ul>
+        <li>Password hashing</li>
+        <li>CSRF protection</li>
+        <li>Session security</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>12. Common Mistakes</h2>
+      <ul>
+        <li>Storing plain passwords</li>
+        <li>Ignoring permissions</li>
+        <li>Not using login_required</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>13. What You Learned</h2>
+      <ul>
+        <li>User model</li>
+        <li>Login & logout</li>
+        <li>Permissions</li>
+        <li>Sessions</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>14. What Comes Next</h2>
+      <div class="highlight">Lesson 11: Forms & ModelForms</div>
+      <p>Handling user input safely.</p>
+    </div>
+  </body>
+</html>

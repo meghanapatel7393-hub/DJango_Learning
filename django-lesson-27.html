@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 27 – Testing & Debugging</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f9fafb;
+        color: #111827;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1f2937;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      }
+      pre {
+        background: #e5e7eb;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+      code {
+        font-weight: bold;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #6366f1;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 27: Testing & Debugging – Unit Test, Pytest, Logging</h1>
+    <p>
+      This lesson explains **how to write tests and debug Django applications**
+      to ensure reliability and maintainability.
+    </p>
+
+    <div class="section">
+      <h2>1. Why Testing is Important</h2>
+      <ul>
+        <li>Ensures code correctness</li>
+        <li>Detects bugs early</li>
+        <li>Maintains code quality over time</li>
+        <li>Supports refactoring safely</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>2. Django Built-in Test Framework</h2>
+      <ul>
+        <li>Based on Python's <code>unittest</code></li>
+        <li>
+          Tests are placed inside <code>tests.py</code> or
+          <code>tests/</code> folder
+        </li>
+        <li>Run tests: <code>python manage.py test</code></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>3. Example: Model Test</h2>
+      <pre>
+from django.test import TestCase
+from .models import Student
+
+class StudentModelTest(TestCase):
+    def setUp(self):
+        self.student = Student.objects.create(name="John Doe", email="john@example.com")
+
+    def test_student_creation(self):
+        self.assertEqual(self.student.name, "John Doe")
+        self.assertEqual(self.student.email, "john@example.com")
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>4. Example: API Test with DRF</h2>
+      <pre>
+from rest_framework.test import APITestCase
+from rest_framework import status
+from .models import Student
+
+class StudentAPITest(APITestCase):
+    def test_student_list(self):
+        response = self.client.get('/students/')
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>5. Using Pytest</h2>
+      <ul>
+        <li>Alternative testing framework</li>
+        <li>Simpler syntax and powerful features</li>
+        <li>Install: <code>pip install pytest pytest-django</code></li>
+        <li>Run tests: <code>pytest</code></li>
+      </ul>
+      <pre>
+# test_models.py
+import pytest
+from .models import Student
+
+@pytest.mark.django_db
+def test_student_creation():
+    student = Student.objects.create(name="Jane", email="jane@example.com")
+    assert student.name == "Jane"
+    assert student.email == "jane@example.com"
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>6. Debugging in Django</h2>
+      <ul>
+        <li>Use <code>print()</code> statements (simple)</li>
+        <li>Use <code>pdb</code> for interactive debugging</li>
+        <li>Enable Django Debug Toolbar</li>
+        <li>Check logs and exceptions carefully</li>
+      </ul>
+      <pre>
+# Using pdb
+import pdb; pdb.set_trace()
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>7. Logging</h2>
+      <pre>
+# settings.py
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+        },
+    },
+    'root': {
+        'handlers': ['console'],
+        'level': 'DEBUG',
+    },
+}
+    </pre
+      >
+      <div class="highlight">
+        Logs are essential for monitoring and debugging production applications.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>8. Best Practices</h2>
+      <ul>
+        <li>Write tests for models, views, serializers, and forms</li>
+        <li>Use factories/fixtures for test data</li>
+        <li>Use Pytest for simplicity in large projects</li>
+        <li>Enable logging for debugging and production monitoring</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>9. What You Learned</h2>
+      <ul>
+        <li>Writing unit tests in Django</li>
+        <li>Testing APIs with DRF</li>
+        <li>Pytest integration</li>
+        <li>Debugging using print, pdb, and Debug Toolbar</li>
+        <li>Logging configuration and best practices</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>10. What Comes Next</h2>
+      <div class="success">
+        Lesson 28: Django Deployment & Hosting (Heroku / AWS / Docker)
+      </div>
+    </div>
+  </body>
+</html>

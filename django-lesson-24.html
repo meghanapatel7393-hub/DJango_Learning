@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 24 – Email System</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f9fafb;
+        color: #111827;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1f2937;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      }
+      pre {
+        background: #e5e7eb;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+      code {
+        font-weight: bold;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #6366f1;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>
+      Django Lesson 24: Email System – Sending Emails, Templates & Notifications
+    </h1>
+    <p>
+      This lesson explains **how to send emails using Django**, including
+      templates and notification systems.
+    </p>
+
+    <div class="section">
+      <h2>1. Email Settings</h2>
+      <pre>
+# settings.py
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'your-email@gmail.com'
+EMAIL_HOST_PASSWORD = 'your-email-password-or-app-password'
+    </pre
+      >
+      <div class="warning">
+        For Gmail, use an App Password instead of normal password for security.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>2. Sending Simple Email</h2>
+      <pre>
+from django.core.mail import send_mail
+
+send_mail(
+    'Subject here',
+    'Here is the message.',
+    'from@example.com',
+    ['to@example.com'],
+    fail_silently=False,
+)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>3. Sending HTML Emails</h2>
+      <pre>
+from django.core.mail import EmailMultiAlternatives
+from django.template.loader import render_to_string
+
+subject = 'Welcome!'
+from_email = 'from@example.com'
+to = ['to@example.com']
+text_content = 'This is an important message.'
+html_content = render_to_string('emails/welcome.html', {'user': user})
+msg = EmailMultiAlternatives(subject, text_content, from_email, to)
+msg.attach_alternative(html_content, "text/html")
+msg.send()
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>4. Email Templates</h2>
+      <pre>
+# templates/emails/welcome.html
+&lt;html&gt;
+  &lt;body&gt;
+    &lt;h2&gt;Welcome {{ user.first_name }}!&lt;/h2&gt;
+    &lt;p&gt;Thank you for registering.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>5. Using Django Signals for Notifications</h2>
+      <pre>
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+from .models import Student
+
+@receiver(post_save, sender=Student)
+def send_welcome_email(sender, instance, created, **kwargs):
+    if created:
+        # call email function here
+        send_welcome_email_to_student(instance)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>6. Best Practices</h2>
+      <ul>
+        <li>Use environment variables for email credentials</li>
+        <li>Use HTML templates for professional emails</li>
+        <li>
+          Use Celery or background tasks for sending emails asynchronously
+        </li>
+        <li>Validate email addresses before sending</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>7. What You Learned</h2>
+      <ul>
+        <li>Configure SMTP settings in Django</li>
+        <li>Send simple and HTML emails</li>
+        <li>Use templates for dynamic emails</li>
+        <li>Use signals to trigger notifications</li>
+        <li>Best practices for production email systems</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>8. What Comes Next</h2>
+      <div class="success">
+        Lesson 25: Django File Upload & Media Management (Images, Documents, and
+        Videos)
+      </div>
+    </div>
+  </body>
+</html>

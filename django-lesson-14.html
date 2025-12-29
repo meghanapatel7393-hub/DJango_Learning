@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 14 – Authentication, JWT & Permissions</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f9fafb;
+        color: #111827;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1f2937;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      }
+      pre {
+        background: #e5e7eb;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+      code {
+        font-weight: bold;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #6366f1;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 14: Authentication, JWT & Permissions in DRF</h1>
+    <p>
+      This lesson covers **securing your APIs** using authentication methods,
+      JWT, and permission classes in Django REST Framework.
+    </p>
+
+    <div class="section">
+      <h2>1. Why API Security?</h2>
+      <ul>
+        <li>Prevent unauthorized access</li>
+        <li>Protect sensitive data</li>
+        <li>Control actions per user</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>2. DRF Authentication Types</h2>
+      <ul>
+        <li><strong>SessionAuthentication</strong> – Uses Django sessions</li>
+        <li><strong>TokenAuthentication</strong> – Token per user</li>
+        <li>
+          <strong>JWT (JSON Web Tokens)</strong> – Stateless, recommended for
+          SPAs
+        </li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>3. Installing JWT</h2>
+      <pre>
+pip install djangorestframework-simplejwt
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>4. Configure JWT</h2>
+      <pre>
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    )
+}
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>5. Generate Tokens</h2>
+      <pre>
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+)
+
+urlpatterns = [
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+]
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>6. Using JWT in API Requests</h2>
+      <ul>
+        <li>Send token in Authorization header</li>
+        <li>Format: <code>Authorization: Bearer &lt;token&gt;</code></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>7. DRF Permissions</h2>
+      <ul>
+        <li><strong>AllowAny</strong> – Public access</li>
+        <li><strong>IsAuthenticated</strong> – Logged-in users only</li>
+        <li><strong>IsAdminUser</strong> – Only admin users</li>
+        <li><strong>Custom permissions</strong> – Based on your logic</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>8. Apply Permissions</h2>
+      <pre>
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.views import APIView
+
+class StudentListView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        ...
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>9. Custom Permission Example</h2>
+      <pre>
+from rest_framework.permissions import BasePermission
+
+class IsOwner(BasePermission):
+    def has_object_permission(self, request, view, obj):
+        return obj.owner == request.user
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>10. Best Practices</h2>
+      <ul>
+        <li>Use JWT for SPAs / mobile apps</li>
+        <li>Never expose sensitive endpoints</li>
+        <li>Use permissions per view or viewset</li>
+        <li>Refresh tokens regularly</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>11. Common Mistakes</h2>
+      <ul>
+        <li>Not using authentication</li>
+        <li>Exposing data publicly</li>
+        <li>Reusing same tokens indefinitely</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>12. What You Learned</h2>
+      <ul>
+        <li>Authentication types in DRF</li>
+        <li>JWT setup & usage</li>
+        <li>Permission classes</li>
+        <li>Secure API design</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>13. What Comes Next</h2>
+      <div class="success">
+        Lesson 15: Advanced DRF – ViewSets, Routers & Nested Serializers
+      </div>
+    </div>
+  </body>
+</html>

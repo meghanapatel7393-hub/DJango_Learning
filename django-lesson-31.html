@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 31 – Real-Time Features</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f9fafb;
+        color: #111827;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1f2937;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      }
+      pre {
+        background: #e5e7eb;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+      code {
+        font-weight: bold;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #6366f1;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 31: Real-Time Features – WebSockets & Django Channels</h1>
+    <p>
+      This lesson explains **how to implement real-time functionality** in
+      Django using WebSockets and Django Channels.
+    </p>
+
+    <div class="section">
+      <h2>1. Why Real-Time?</h2>
+      <ul>
+        <li>Update clients immediately without page refresh</li>
+        <li>Used for chat apps, live notifications, dashboards</li>
+        <li>
+          Traditional HTTP is request/response, WebSockets are bidirectional
+        </li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>2. Django Channels Overview</h2>
+      <ul>
+        <li>Channels extends Django to handle WebSockets</li>
+        <li>
+          Provides <code>ASGI</code> support (Asynchronous Server Gateway
+          Interface)
+        </li>
+        <li>
+          Works with Redis as a channel layer for communication between
+          processes
+        </li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>3. Installation</h2>
+      <pre>
+pip install channels channels_redis
+
+# settings.py
+INSTALLED_APPS += ['channels']
+ASGI_APPLICATION = 'myproject.asgi.application'
+
+CHANNEL_LAYERS = {
+    'default': {
+        'BACKEND': 'channels_redis.core.RedisChannelLayer',
+        'CONFIG': {
+            'hosts': [('127.0.0.1', 6379)],
+        },
+    },
+}
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>4. ASGI Configuration</h2>
+      <pre>
+# myproject/asgi.py
+import os
+from channels.routing import ProtocolTypeRouter, URLRouter
+from channels.auth import AuthMiddlewareStack
+from django.core.asgi import get_asgi_application
+import myapp.routing
+
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'myproject.settings')
+
+application = ProtocolTypeRouter({
+    "http": get_asgi_application(),
+    "websocket": AuthMiddlewareStack(
+        URLRouter(
+            myapp.routing.websocket_urlpatterns
+        )
+    ),
+})
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>5. Routing</h2>
+      <pre>
+# myapp/routing.py
+from django.urls import re_path
+from . import consumers
+
+websocket_urlpatterns = [
+    re_path(r'ws/chat/(?P&lt;room_name&gt;[^/]+)/$', consumers.ChatConsumer.as_asgi()),
+]
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>6. Consumer Example</h2>
+      <pre>
+# myapp/consumers.py
+import json
+from channels.generic.websocket import AsyncWebsocketConsumer
+
+class ChatConsumer(AsyncWebsocketConsumer):
+    async def connect(self):
+        self.room_name = self.scope['url_route']['kwargs']['room_name']
+        self.room_group_name = f'chat_{self.room_name}'
+        
+        await self.channel_layer.group_add(
+            self.room_group_name,
+            self.channel_name
+        )
+        await self.accept()
+
+    async def disconnect(self, close_code):
+        await self.channel_layer.group_discard(
+            self.room_group_name,
+            self.channel_name
+        )
+
+    async def receive(self, text_data):
+        data = json.loads(text_data)
+        message = data['message']
+
+        await self.channel_layer.group_send(
+            self.room_group_name,
+            {
+                'type': 'chat_message',
+                'message': message
+            }
+        )
+
+    async def chat_message(self, event):
+        message = event['message']
+        await self.send(text_data=json.dumps({'message': message}))
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>7. Frontend (JavaScript)</h2>
+      <pre>
+let roomName = "general";
+let chatSocket = new WebSocket(
+    'ws://' + window.location.host + '/ws/chat/' + roomName + '/'
+);
+
+chatSocket.onmessage = function(e) {
+    const data = JSON.parse(e.data);
+    console.log("Message received: ", data.message);
+};
+
+chatSocket.onopen = function(e) {
+    console.log("WebSocket connected");
+};
+
+chatSocket.onclose = function(e) {
+    console.log("WebSocket closed");
+};
+
+// Send message
+chatSocket.send(JSON.stringify({'message': 'Hello World'}));
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>8. Best Practices</h2>
+      <ul>
+        <li>Use Redis as channel layer in production</li>
+        <li>Keep consumers lightweight</li>
+        <li>Handle authentication & permissions carefully</li>
+        <li>Monitor WebSocket connections and limits</li>
+        <li>Use async/await to avoid blocking</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>9. What You Learned</h2>
+      <ul>
+        <li>Django Channels setup for WebSockets</li>
+        <li>ASGI configuration</li>
+        <li>Routing WebSocket URLs</li>
+        <li>Writing async consumers</li>
+        <li>Connecting frontend with JavaScript WebSocket</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>10. What Comes Next</h2>
+      <div class="success">
+        Lesson 32: Django Full Project – Combine All Concepts (Models, APIs,
+        Auth, Signals, Async, Deployment)
+      </div>
+    </div>
+  </body>
+</html>

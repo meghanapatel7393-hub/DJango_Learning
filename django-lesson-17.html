@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 17 – Testing DRF APIs</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f9fafb;
+        color: #111827;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1f2937;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      }
+      pre {
+        background: #e5e7eb;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+      code {
+        font-weight: bold;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #6366f1;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 17: Testing DRF APIs – Unit & Integration Tests</h1>
+    <p>
+      This lesson covers **how to test your Django REST Framework APIs** to
+      ensure they work correctly and safely.
+    </p>
+
+    <div class="section">
+      <h2>1. Why Test APIs?</h2>
+      <ul>
+        <li>Catch bugs early</li>
+        <li>Ensure API responses are correct</li>
+        <li>Support future refactoring safely</li>
+        <li>Professional development standard</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>2. Django Test Framework</h2>
+      <ul>
+        <li>Built-in <code>unittest</code> compatible</li>
+        <li>Use <code>TestCase</code> for database tests</li>
+        <li>Use <code>APITestCase</code> from DRF for API tests</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>3. Basic API Test</h2>
+      <pre>
+from rest_framework.test import APITestCase
+from rest_framework import status
+from django.urls import reverse
+from .models import Student
+
+class StudentAPITest(APITestCase):
+    def setUp(self):
+        self.student = Student.objects.create(name="John", email="john@example.com")
+
+    def test_student_list(self):
+        url = reverse('student-list')
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.data), 1)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>4. Test Create API</h2>
+      <pre>
+def test_create_student(self):
+    url = reverse('student-list')
+    data = {'name': 'Alice', 'email': 'alice@example.com'}
+    response = self.client.post(url, data, format='json')
+    self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+    self.assertEqual(Student.objects.count(), 2)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>5. Test Retrieve API</h2>
+      <pre>
+def test_retrieve_student(self):
+    url = reverse('student-detail', args=[self.student.id])
+    response = self.client.get(url)
+    self.assertEqual(response.status_code, status.HTTP_200_OK)
+    self.assertEqual(response.data['name'], 'John')
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>6. Test Update API</h2>
+      <pre>
+def test_update_student(self):
+    url = reverse('student-detail', args=[self.student.id])
+    data = {'name': 'John Updated'}
+    response = self.client.patch(url, data, format='json')
+    self.assertEqual(response.status_code, status.HTTP_200_OK)
+    self.student.refresh_from_db()
+    self.assertEqual(self.student.name, 'John Updated')
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>7. Test Delete API</h2>
+      <pre>
+def test_delete_student(self):
+    url = reverse('student-detail', args=[self.student.id])
+    response = self.client.delete(url)
+    self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+    self.assertEqual(Student.objects.count(), 0)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>8. Best Practices</h2>
+      <ul>
+        <li>Use <code>setUp()</code> to create test data</li>
+        <li>Test all CRUD operations</li>
+        <li>Test authentication & permissions</li>
+        <li>Run tests before deployments</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>9. Running Tests</h2>
+      <pre>
+python manage.py test
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>10. What You Learned</h2>
+      <ul>
+        <li>Unit testing APIs with APITestCase</li>
+        <li>Testing CRUD operations</li>
+        <li>Testing authentication & permissions</li>
+        <li>Importance of automated testing in projects</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>11. What Comes Next</h2>
+      <div class="success">
+        Lesson 18: File Uploads & Media Handling in Django REST Framework
+      </div>
+    </div>
+  </body>
+</html>

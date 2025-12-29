@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 16 – Pagination, Filtering & Search</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f9fafb;
+        color: #111827;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1f2937;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      }
+      pre {
+        background: #e5e7eb;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+      code {
+        font-weight: bold;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #6366f1;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 16: Pagination, Filtering & Search in DRF</h1>
+    <p>
+      This lesson teaches how to manage large datasets in APIs using pagination,
+      filtering, and search in Django REST Framework.
+    </p>
+
+    <div class="section">
+      <h2>1. Why Pagination?</h2>
+      <ul>
+        <li>Prevent sending huge data at once</li>
+        <li>Improve performance</li>
+        <li>Better user experience for frontend</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>2. Configuring Pagination</h2>
+      <pre>
+# settings.py
+REST_FRAMEWORK = {
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 10
+}
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>3. Custom Pagination</h2>
+      <pre>
+from rest_framework.pagination import PageNumberPagination
+
+class StudentPagination(PageNumberPagination):
+    page_size = 5
+    page_size_query_param = 'page_size'
+    max_page_size = 100
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>4. Using Pagination in ViewSet</h2>
+      <pre>
+from rest_framework.viewsets import ModelViewSet
+from .models import Student
+from .serializers import StudentSerializer
+from .pagination import StudentPagination
+
+class StudentViewSet(ModelViewSet):
+    queryset = Student.objects.all()
+    serializer_class = StudentSerializer
+    pagination_class = StudentPagination
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>5. Filtering</h2>
+      <pre>
+# Install filter package
+pip install django-filter
+
+# settings.py
+REST_FRAMEWORK = {
+    'DEFAULT_FILTER_BACKENDS': ['django_filters.rest_framework.DjangoFilterBackend']
+}
+
+# views.py
+from django_filters.rest_framework import DjangoFilterBackend
+
+class StudentViewSet(ModelViewSet):
+    ...
+    filter_backends = [DjangoFilterBackend]
+    filterset_fields = ['age', 'gender']  # filterable fields
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>6. Search</h2>
+      <pre>
+from rest_framework.filters import SearchFilter
+
+class StudentViewSet(ModelViewSet):
+    ...
+    filter_backends = [SearchFilter]
+    search_fields = ['name', 'email']  # fields to search
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>7. Ordering / Sorting</h2>
+      <pre>
+from rest_framework.filters import OrderingFilter
+
+class StudentViewSet(ModelViewSet):
+    ...
+    filter_backends = [OrderingFilter]
+    ordering_fields = ['name', 'age']
+    ordering = ['name']  # default ordering
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>8. Combining Pagination, Filtering & Search</h2>
+      <pre>
+class StudentViewSet(ModelViewSet):
+    queryset = Student.objects.all()
+    serializer_class = StudentSerializer
+    pagination_class = StudentPagination
+    filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
+    filterset_fields = ['age', 'gender']
+    search_fields = ['name', 'email']
+    ordering_fields = ['name', 'age']
+    ordering = ['name']
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>9. Best Practices</h2>
+      <ul>
+        <li>Always paginate for lists</li>
+        <li>Enable filtering & search for large datasets</li>
+        <li>Combine with permissions for secure APIs</li>
+        <li>Set reasonable max_page_size to prevent abuse</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>10. What You Learned</h2>
+      <ul>
+        <li>Pagination for API performance</li>
+        <li>Filtering with DjangoFilterBackend</li>
+        <li>Search functionality in APIs</li>
+        <li>Ordering & sorting</li>
+        <li>Combining all for production-ready APIs</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>11. What Comes Next</h2>
+      <div class="success">
+        Lesson 17: Testing DRF APIs – Unit Tests & Integration Tests
+      </div>
+    </div>
+  </body>
+</html>

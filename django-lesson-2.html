@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 2 – Installation & First Project</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f4f6f8;
+        color: #1f2937;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1e40af;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      ul,
+      ol {
+        margin-left: 20px;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #4f46e5;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      code,
+      pre {
+        background: #e5e7eb;
+        padding: 8px;
+        border-radius: 6px;
+        display: block;
+        margin-top: 8px;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 2: Installation & First Project</h1>
+    <p>
+      This lesson sets up Django on your system and helps you understand the
+      project structure.
+    </p>
+
+    <div class="section">
+      <h2>1. Check Python Installation</h2>
+      <p>Django requires Python to be installed first.</p>
+      <pre>python --version</pre>
+      <div class="highlight">Recommended Python version: 3.10+</div>
+    </div>
+
+    <div class="section">
+      <h2>2. Create Virtual Environment (Very Important)</h2>
+      <p>A virtual environment keeps project dependencies isolated.</p>
+
+      <h3>Create venv</h3>
+      <pre>python -m venv venv</pre>
+
+      <h3>Activate venv (Windows)</h3>
+      <pre>venv\Scripts\activate</pre>
+
+      <h3>Activate venv (Mac/Linux)</h3>
+      <pre>source venv/bin/activate</pre>
+
+      <div class="warning">
+        Always activate venv before working on Django projects.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>3. Install Django</h2>
+      <pre>pip install django</pre>
+
+      <p>Check installation:</p>
+      <pre>django-admin --version</pre>
+    </div>
+
+    <div class="section">
+      <h2>4. Create First Django Project</h2>
+      <pre>django-admin startproject myproject</pre>
+
+      <p>Project folder structure:</p>
+      <pre>
+myproject/
+│
+├── manage.py
+└── myproject/
+    ├── __init__.py
+    ├── settings.py
+    ├── urls.py
+    ├── asgi.py
+    └── wsgi.py
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>5. Understanding Important Files</h2>
+
+      <ul>
+        <li><strong>manage.py</strong> → Command-line utility for Django</li>
+        <li><strong>settings.py</strong> → Project configuration</li>
+        <li><strong>urls.py</strong> → URL routing</li>
+        <li><strong>wsgi.py</strong> → Server entry (production)</li>
+        <li><strong>asgi.py</strong> → Async server entry</li>
+      </ul>
+
+      <div class="highlight">
+        You will work mostly with settings.py, urls.py, views.py, models.py.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>6. Run Django Development Server</h2>
+      <pre>
+cd myproject
+python manage.py runserver
+    </pre
+      >
+
+      <p>Open browser and visit:</p>
+      <pre>http://127.0.0.1:8000/</pre>
+
+      <div class="highlight">
+        🎉 If you see “The install worked successfully!” Django is running.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>7. How Django Server Works</h2>
+      <ol>
+        <li>runserver starts development server</li>
+        <li>Django listens on port 8000</li>
+        <li>Browser sends request</li>
+        <li>Django routes request using urls.py</li>
+        <li>Response is returned</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>8. Common Beginner Mistakes</h2>
+      <ul>
+        <li>Forgetting to activate virtual environment</li>
+        <li>Running commands outside project folder</li>
+        <li>Editing wrong settings.py</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>9. What You Will Learn Next</h2>
+      <ul>
+        <li>Create first Django app</li>
+        <li>Understand apps vs projects deeply</li>
+        <li>Create first view</li>
+        <li>URL mapping</li>
+      </ul>
+
+      <div class="highlight">Lesson 3 = First Django App & Views</div>
+    </div>
+  </body>
+</html>

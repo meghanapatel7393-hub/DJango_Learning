@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 22 – Django + React/Vue Integration</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f9fafb;
+        color: #111827;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1f2937;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      }
+      pre {
+        background: #e5e7eb;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+      code {
+        font-weight: bold;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #6366f1;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 22: Django + React/Vue Integration</h1>
+    <p>
+      This lesson explains how to integrate Django backend with modern
+      JavaScript frontends like React or Vue.
+    </p>
+
+    <div class="section">
+      <h2>1. Architecture Overview</h2>
+      <ul>
+        <li>Django → Backend API (REST or GraphQL)</li>
+        <li>React / Vue → Frontend SPA</li>
+        <li>Communication via HTTP (JSON)</li>
+        <li>Django handles authentication, data, and business logic</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>2. Django REST Framework Setup</h2>
+      <pre>
+pip install djangorestframework
+INSTALLED_APPS = [
+    ...,
+    'rest_framework',
+]
+# Create API views and serializers
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>3. Example API Endpoint</h2>
+      <pre>
+# serializers.py
+from rest_framework import serializers
+from .models import Student
+
+class StudentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Student
+        fields = ['id', 'name', 'email']
+
+# views.py
+from rest_framework import viewsets
+from .models import Student
+from .serializers import StudentSerializer
+
+class StudentViewSet(viewsets.ModelViewSet):
+    queryset = Student.objects.all()
+    serializer_class = StudentSerializer
+
+# urls.py
+from rest_framework.routers import DefaultRouter
+router = DefaultRouter()
+router.register(r'students', StudentViewSet)
+urlpatterns += router.urls
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>4. React Frontend Example</h2>
+      <pre>
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
+
+function StudentList() {
+    const [students, setStudents] = useState([]);
+
+    useEffect(() => {
+        axios.get('http://localhost:8000/students/')
+             .then(res => setStudents(res.data));
+    }, []);
+
+    return (
+        &lt;div&gt;
+            &lt;h2&gt;Students&lt;/h2&gt;
+            &lt;ul&gt;
+                {students.map(s =&gt; &lt;li key={s.id}&gt;{s.name} ({s.email})&lt;/li&gt;)}
+            &lt;/ul&gt;
+        &lt;/div&gt;
+    );
+}
+
+export default StudentList;
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>5. Vue Frontend Example</h2>
+      <pre>
+&lt;template&gt;
+  &lt;div&gt;
+    &lt;h2&gt;Students&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li v-for="student in students" :key="student.id"&gt;{{ student.name }} ({{ student.email }})&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+import axios from 'axios';
+export default {
+  data() {
+    return { students: [] }
+  },
+  mounted() {
+    axios.get('http://localhost:8000/students/').then(res =&gt; {
+      this.students = res.data;
+    })
+  }
+}
+&lt;/script&gt;
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>6. Handling CORS</h2>
+      <pre>
+pip install django-cors-headers
+
+# settings.py
+INSTALLED_APPS += ['corsheaders']
+MIDDLEWARE = ['corsheaders.middleware.CorsMiddleware'] + MIDDLEWARE
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:3000",
+]
+    </pre
+      >
+      <div class="highlight">
+        React dev server usually runs on port 3000, so allow CORS from frontend
+        origin.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>7. Authentication Strategies</h2>
+      <ul>
+        <li>JWT Authentication (recommended for SPA)</li>
+        <li>Session Authentication (default Django, simpler but limited)</li>
+        <li>
+          DRF SimpleJWT package:
+          <code>pip install djangorestframework-simplejwt</code>
+        </li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>8. Best Practices</h2>
+      <ul>
+        <li>Keep backend and frontend decoupled</li>
+        <li>Use environment variables for API URLs</li>
+        <li>Handle errors & loading states in frontend</li>
+        <li>Secure authentication tokens (JWT / cookies)</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>9. What You Learned</h2>
+      <ul>
+        <li>Connect Django REST APIs with React / Vue</li>
+        <li>Fetch and display data in SPA</li>
+        <li>Handle CORS</li>
+        <li>Use JWT or Session authentication</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>10. What Comes Next</h2>
+      <div class="success">
+        Lesson 23: Advanced Django REST Features – Pagination, Filtering, and
+        Search
+      </div>
+    </div>
+  </body>
+</html>

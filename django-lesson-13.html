@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 13 – Django REST Framework (DRF)</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f9fafb;
+        color: #111827;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1f2937;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      }
+      pre {
+        background: #e5e7eb;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+      code {
+        font-weight: bold;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #6366f1;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 13: Django REST Framework (DRF)</h1>
+    <p>
+      This lesson introduces REST APIs using Django REST Framework, which is
+      used to build backend services for web and mobile apps.
+    </p>
+
+    <div class="section">
+      <h2>1. What is an API?</h2>
+      <p>
+        An API (Application Programming Interface) allows one application to
+        communicate with another.
+      </p>
+      <ul>
+        <li>Frontend ↔ Backend</li>
+        <li>Mobile App ↔ Server</li>
+        <li>Third-party services</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>2. What is REST?</h2>
+      <ul>
+        <li>Stateless communication</li>
+        <li>Uses HTTP methods</li>
+        <li>Returns JSON data</li>
+      </ul>
+
+      <pre>
+GET     → Read data
+POST    → Create data
+PUT     → Update data
+DELETE  → Delete data
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>3. Why Django REST Framework?</h2>
+      <ul>
+        <li>Powerful & flexible</li>
+        <li>Authentication & permissions</li>
+        <li>Browsable API</li>
+        <li>Used in industry</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>4. Installing DRF</h2>
+      <pre>
+pip install djangorestframework
+    </pre
+      >
+
+      <pre>
+INSTALLED_APPS = [
+    'rest_framework',
+]
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>5. Serializer (Heart of DRF)</h2>
+      <p>Serializers convert Django models to JSON and vice versa.</p>
+
+      <pre>
+from rest_framework import serializers
+from .models import Student
+
+class StudentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Student
+        fields = '__all__'
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>6. API View (Function-Based)</h2>
+      <pre>
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+
+@api_view(['GET'])
+def student_list(request):
+    students = Student.objects.all()
+    serializer = StudentSerializer(students, many=True)
+    return Response(serializer.data)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>7. API View (Class-Based)</h2>
+      <pre>
+from rest_framework.views import APIView
+
+class StudentList(APIView):
+    def get(self, request):
+        students = Student.objects.all()
+        serializer = StudentSerializer(students, many=True)
+        return Response(serializer.data)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>8. Generic Views</h2>
+      <pre>
+from rest_framework.generics import ListCreateAPIView
+
+class StudentAPIView(ListCreateAPIView):
+    queryset = Student.objects.all()
+    serializer_class = StudentSerializer
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>9. ViewSets (Most Used)</h2>
+      <pre>
+from rest_framework.viewsets import ModelViewSet
+
+class StudentViewSet(ModelViewSet):
+    queryset = Student.objects.all()
+    serializer_class = StudentSerializer
+    </pre
+      >
+
+      <div class="highlight">
+        ViewSets automatically handle CRUD operations.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>10. Routers</h2>
+      <pre>
+from rest_framework.routers import DefaultRouter
+
+router = DefaultRouter()
+router.register('students', StudentViewSet)
+
+urlpatterns = router.urls
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>11. Authentication & Permissions</h2>
+      <ul>
+        <li>Session Authentication</li>
+        <li>Token Authentication</li>
+        <li>JWT</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>12. Browsable API</h2>
+      <p>DRF provides a web UI to test APIs directly in the browser.</p>
+    </div>
+
+    <div class="section">
+      <h2>13. Real-World Use</h2>
+      <ul>
+        <li>React / Angular frontend</li>
+        <li>Mobile apps</li>
+        <li>Microservices</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>14. Common Mistakes</h2>
+      <ul>
+        <li>Skipping serializers</li>
+        <li>Not handling permissions</li>
+        <li>Exposing sensitive data</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>15. What You Learned</h2>
+      <ul>
+        <li>What APIs are</li>
+        <li>REST basics</li>
+        <li>DRF core components</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>16. What Comes Next</h2>
+      <div class="success">
+        Lesson 14: Authentication, JWT & Permissions in DRF
+      </div>
+    </div>
+  </body>
+</html>

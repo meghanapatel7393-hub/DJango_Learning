@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 4 – Templates & Dynamic Pages</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f4f6f8;
+        color: #1f2937;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1e40af;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      ul,
+      ol {
+        margin-left: 20px;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #4f46e5;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      code,
+      pre {
+        background: #e5e7eb;
+        padding: 10px;
+        border-radius: 6px;
+        display: block;
+        margin-top: 8px;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 4: Templates & Dynamic Pages</h1>
+    <p>This lesson teaches how to render HTML pages using Django Templates.</p>
+
+    <div class="section">
+      <h2>1. Why Templates?</h2>
+      <ul>
+        <li>HTML should not be written inside Python</li>
+        <li>Templates separate logic from UI</li>
+        <li>Templates allow dynamic data</li>
+      </ul>
+
+      <div class="highlight">
+        Django Templates = HTML + special template tags
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>2. Template Directory Structure</h2>
+      <p>Create this structure inside your app:</p>
+
+      <pre>
+core/
+└── templates/
+    └── core/
+        └── home.html
+    </pre
+      >
+
+      <div class="warning">Folder naming is important to avoid conflicts.</div>
+    </div>
+
+    <div class="section">
+      <h2>3. Create Your First Template</h2>
+      <p><code>core/templates/core/home.html</code></p>
+
+      <pre>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home Page</title>
+</head>
+<body>
+    <h1>Welcome to Django</h1>
+    <p>This page is rendered using Django Templates.</p>
+</body>
+</html>
+    </pre>
+    </div>
+
+    <div class="section">
+      <h2>4. Render Template from View</h2>
+      <p>Edit <code>core/views.py</code>:</p>
+
+      <pre>
+from django.shortcuts import render
+
+def home(request):
+    return render(request, 'core/home.html')
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>5. Test in Browser</h2>
+      <pre>http://127.0.0.1:8000/</pre>
+
+      <div class="highlight">
+        🎉 You now see a real HTML page served by Django.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>6. Passing Data to Templates</h2>
+      <p>Update view:</p>
+
+      <pre>
+def home(request):
+    context = {
+        'name': 'Bhavesh',
+        'course': 'Django'
+    }
+    return render(request, 'core/home.html', context)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>7. Display Dynamic Data in Template</h2>
+      <p>Edit <code>home.html</code>:</p>
+
+      <pre>
+<h2>Hello {{ name }}</h2>
+<p>You are learning {{ course }}</p>
+    </pre>
+
+      <div class="highlight">{{ }} is used to print variables.</div>
+    </div>
+
+    <div class="section">
+      <h2>8. Django Template Language (Basics)</h2>
+      <ul>
+        <li><code>{{ variable }}</code> → print data</li>
+        <li><code>{% tag %}</code> → logic (loops, conditions)</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>9. Example: Loop in Template</h2>
+      <p>View:</p>
+
+      <pre>
+def home(request):
+    skills = ['Python', 'Django', 'HTML']
+    return render(request, 'core/home.html', {'skills': skills})
+    </pre
+      >
+
+      <p>Template:</p>
+
+      <pre>
+<ul>
+{% for skill in skills %}
+    <li>{{ skill }}</li>
+{% endfor %}
+</ul>
+    </pre>
+    </div>
+
+    <div class="section">
+      <h2>10. What You Learned</h2>
+      <ul>
+        <li>Why templates exist</li>
+        <li>Template folder structure</li>
+        <li>Rendering HTML pages</li>
+        <li>Passing dynamic data</li>
+        <li>Template variables & loops</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>11. What Comes Next</h2>
+      <ul>
+        <li>Template inheritance</li>
+        <li>Base layout</li>
+        <li>Reusable UI</li>
+      </ul>
+
+      <div class="highlight">Lesson 5 = Template Inheritance & Layouts</div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django Lesson 25 – File Upload & Media Management</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f9fafb;
+        color: #111827;
+        padding: 24px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1f2937;
+      }
+      .section {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      }
+      pre {
+        background: #e5e7eb;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+      code {
+        font-weight: bold;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      .highlight {
+        background: #eef2ff;
+        padding: 12px;
+        border-left: 5px solid #6366f1;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .warning {
+        background: #fff7ed;
+        padding: 12px;
+        border-left: 5px solid #f97316;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+      .success {
+        background: #ecfdf5;
+        padding: 12px;
+        border-left: 5px solid #10b981;
+        border-radius: 4px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Django Lesson 25: File Upload & Media Management</h1>
+    <p>
+      This lesson explains **how to handle file uploads and manage media files**
+      in Django projects.
+    </p>
+
+    <div class="section">
+      <h2>1. Configure Media Settings</h2>
+      <pre>
+# settings.py
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'mediafiles'
+
+# urls.py
+from django.conf import settings
+from django.conf.urls.static import static
+
+urlpatterns = [
+    ...,
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>2. Create a Model for File Upload</h2>
+      <pre>
+from django.db import models
+
+class Document(models.Model):
+    title = models.CharField(max_length=100)
+    file = models.FileField(upload_to='documents/')
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>3. ModelForm for File Upload</h2>
+      <pre>
+from django import forms
+from .models import Document
+
+class DocumentForm(forms.ModelForm):
+    class Meta:
+        model = Document
+        fields = ['title', 'file']
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>4. File Upload View</h2>
+      <pre>
+from django.shortcuts import render, redirect
+from .forms import DocumentForm
+
+def upload_file(request):
+    if request.method == 'POST':
+        form = DocumentForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('file_list')
+    else:
+        form = DocumentForm()
+    return render(request, 'upload.html', {'form': form})
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>5. Template Example</h2>
+      <pre>
+&lt;!-- templates/upload.html --&gt;
+&lt;form method="post" enctype="multipart/form-data"&gt;
+    {% csrf_token %}
+    {{ form.as_p }}
+    &lt;button type="submit"&gt;Upload&lt;/button&gt;
+&lt;/form&gt;
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>6. Display Uploaded Files</h2>
+      <pre>
+def file_list(request):
+    files = Document.objects.all()
+    return render(request, 'file_list.html', {'files': files})
+
+&lt;!-- templates/file_list.html --&gt;
+&lt;ul&gt;
+{% for file in files %}
+    &lt;li&gt;{{ file.title }} - &lt;a href="{{ file.file.url }}"&gt;Download&lt;/a&gt;&lt;/li&gt;
+{% endfor %}
+&lt;/ul&gt;
+    </pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>7. Handling Images</h2>
+      <pre>
+from django.db import models
+
+class Photo(models.Model):
+    title = models.CharField(max_length=100)
+    image = models.ImageField(upload_to='photos/')
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+    </pre
+      >
+      <div class="highlight">
+        Requires <code>pip install pillow</code> to handle images.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>8. Best Practices</h2>
+      <ul>
+        <li>Use separate folders for different media types</li>
+        <li>Validate file size and type in forms</li>
+        <li>Serve media files via web server in production (nginx / s3)</li>
+        <li>Use background tasks for large file processing</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>9. What You Learned</h2>
+      <ul>
+        <li>Configure MEDIA_ROOT and MEDIA_URL</li>
+        <li>FileField & ImageField in models</li>
+        <li>File uploads with ModelForms</li>
+        <li>Serving uploaded files in templates</li>
+        <li>Best practices for production media management</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>10. What Comes Next</h2>
+      <div class="success">
+        Lesson 26: Django Signals & Background Tasks (Celery / Async)
+      </div>
+    </div>
+  </body>
+</html>
